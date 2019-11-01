@@ -124,7 +124,7 @@ void LoadFile(const char *Name)
       fclose(rc);rc=NULL;
     }
   else	
-    ReportErr(string(strerror(errno)),string("###Informational"),ErrorObj::Informational);
+    ReportErr(strerror(errno),string("###Informational"),ErrorObj::Informational);
 }
 //
 //---------------------------------------------------------------------
@@ -258,13 +258,12 @@ int main(int argc, char *argv[])
 	signal(SIGSEGV,handler);
 	boot();
 	calc(NULL,cout,NULL,NULL);
-	// NUMTYPE ans;
 	// calc(NULL,&ans,NULL,NULL);
       }
-    catch (ErrorObj& e)        { e << e.what() << endl;}
+    catch (ErrorObj& e)        {e << e.what() << endl;}
     catch (BreakException& x)  {}
     catch (ReturnException& x) {}
-    catch (ExitException& x)   {ErrorObj tt; tt << "Goodbye!" << endl;phinish=true;}
+    catch (ExitException& x)   {ErrorObj tt; tt << "Goodbye!" << endl;exit(0);}
     catch (...) {MsgStream << "Caught an unknown exception" << endl;}
   if (VMState_Quit)  {ErrorObj tt; tt << "Goodbye!" << endl;exit(0);}
 }
