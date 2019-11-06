@@ -679,12 +679,12 @@ int fcpush()
 int cpush()
 {
   StackType d;
-  Calc_Symbol *t;
+  //  Calc_Symbol *t;
   BASIC_NUM dx;
 
   DBG("cpush");
 
-  t=((Calc_Symbol *)*Prog[pc]);
+  std::shared_ptr<Calc_Symbol> t((Calc_Symbol *)*Prog[pc]);
   d.val   = t->value;
   d.units = t->units;
   d.fmt   = t->fmt;
@@ -761,7 +761,7 @@ int vpush()
   int currentPC;
 
   currentPC = pc++;
-  d.symb  = ((Calc_Symbol*)*Prog[currentPC]);
+  d.symb.reset((Calc_Symbol*)*Prog[currentPC]);
   d.val   = d.symb->value;
   d.units = d.symb->units;
   d.fmt   = d.symb->fmt;
@@ -836,7 +836,7 @@ int rvpush()
   OffSet=((long)*Prog[pc++]);
 
   for(unsigned int i=0;i<OffSet+sp;i++) CI++;
-  d.symb=(Calc_Symbol *)&(*CI);
+  d.symb=std::shared_ptr<Calc_Symbol>((Calc_Symbol *)&(*CI));
   //  d.symb=(Calc_Symbol *)&(*CI++);
 
   d.val   = d.symb->value;
@@ -2039,10 +2039,9 @@ int setgfmt()
 //
 //-----------------------------------------------------------------
 //
-int printEngine(const int doNewLine)
+int printEngine(const int n, const bool doNewLine, const bool emitTab=false)
 {
   vector<StackType> d;
-  int n;
 
   DBG("print");
 
@@ -2054,9 +2053,9 @@ int printEngine(const int doNewLine)
   // The top of the VM stack has the number of arguments to the print
   // command.
   //
-  d.resize(1);
-  d[0]=TOP(stck);    POP(stck);
-  n=(int)d[0].val.val();
+  // d.resize(1);
+  // d[0]=TOP(stck);    POP(stck);
+  // n=(int)d[0].val.val();
   d.resize(n);
   //
   // The arguments to the print statement are sitting on the stack in
@@ -2124,7 +2123,14 @@ int printEngine(const int doNewLine)
 //
 int print()
 {
-  return printEngine(0);
+  //
+  // The top of the VM stack has the number of arguments to the print
+  // command.
+  //
+  StackType d;
+  d=TOP(stck);    POP(stck);
+  int n=(int)d.val.val();
+  return printEngine(n,false);
 }
 //
 // VM instruction: The VM printn instruction.
@@ -2132,7 +2138,10 @@ int print()
 //-----------------------------------------------------------------
 int printn()
 {
-  return printEngine(1);
+  StackType d;
+  d=TOP(stck);    POP(stck);
+  int n=(int)d.val.val();
+  return printEngine(n,true);
 }
 //
 //-----------------------------------------------------------------
@@ -2206,7 +2215,6 @@ int bltin2()
 int getval()
 {
   StackType d,r;
-  Calc_Symbol *s;
   BASIC_NUM v;
   IDType ID;
 
@@ -2223,7 +2231,7 @@ int getval()
 //     ReportErr("undefined symbol ","###Error",0);
 //   else
     {
-      s = makeTmpSymb(1,RETVAR_TYPE);
+      std::shared_ptr<Calc_Symbol> s = makeTmpSymb(1,RETVAR_TYPE);
       ClearDS(d);
 
       r.val.setval(v,0.0);
@@ -2249,7 +2257,6 @@ int getval()
 int getrms()
 {
   StackType d,r;
-  Calc_Symbol *s;
   BASIC_NUM v;
   IDType ID;
 
@@ -2266,7 +2273,7 @@ int getrms()
 //     ReportErr("undefined symbol ","###Error",0);
 //   else
     {
-      s = makeTmpSymb(1,RETVAR_TYPE);
+      std::shared_ptr<Calc_Symbol> s=makeTmpSymb(1,RETVAR_TYPE);
       //      ClearDS(d);
 
       r.val.setval(v,0.0);
@@ -2337,8 +2344,8 @@ int assgn()
 
   symb1.qstr="";//&s1;
   symb2.qstr="";//&s2;
-  d1.symb=&symb1;
-  d2.symb=&symb2;
+  // d1.symb=symb1;
+  // d2.symb=symb2;
 
 #ifdef VERBOSE
   ERROUT << "assgn" << endl;
@@ -2819,6 +2826,8 @@ int printcode()
 
   DBG("printcode");
   
+  return printEngine(1,true);
+
   d  = TOP(stck);
   //  prtBits(d.symb->type);
   //  prtBits(TOP(stck).symb->type);

@@ -45,6 +45,7 @@
 #include <set>
 #include <units.h>
 #include "namespace.h"
+#include <memory>
 //
 // Type of symbols, used internally to find
 // invalid symbol in the symbol table.
@@ -188,11 +189,12 @@ typedef struct StackType {
   TypeType            type;
   IDList              ID;
   NUMTYPE             val;
-  Calc_Symbol         *symb;
+  std::shared_ptr<Calc_Symbol>         symb;
   int                 units;
   string              fmt;
 
-  StackType(): type(0), ID(),val(), symb(NULL),fmt() {};
+  StackType(): type(0), ID(),val(), fmt() {symb=std::make_shared<Calc_Symbol>();};
+  ~StackType(){cerr << symb << endl;};
 } StackType;
 
 typedef struct FrameType {

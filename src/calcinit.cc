@@ -103,74 +103,110 @@ void InitFussy()
 //
 void InitSymbTab()
 {
-  Calc_Symbol s;
-  PUTID(s,0); s.name="sin";   s.type=BUILTIN_TYPE;  s.otype.func1=sin;   SymbTab.push_back(s);
-  PUTID(s,0); s.name="cos";   s.type=BUILTIN_TYPE;  s.otype.func1=cos;   SymbTab.push_back(s);
-  PUTID(s,0); s.name="tan";   s.type=BUILTIN_TYPE;  s.otype.func1=tan;   SymbTab.push_back(s);
-  PUTID(s,0); s.name="asin";  s.type=BUILTIN_TYPE;  s.otype.func1=asin;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="acos";  s.type=BUILTIN_TYPE;  s.otype.func1=acos;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="atan";  s.type=BUILTIN_TYPE;  s.otype.func1=atan;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="atan2"; s.type=BUILTIN2_TYPE; s.otype.func2=atan2; SymbTab.push_back(s);
-  PUTID(s,0); s.name="cosh";  s.type=BUILTIN_TYPE;  s.otype.func1=cosh;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="sinh";  s.type=BUILTIN_TYPE;  s.otype.func1=sinh;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="tanh";  s.type=BUILTIN_TYPE;  s.otype.func1=tanh;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="acosh"; s.type=BUILTIN_TYPE;  s.otype.func1=acosh; SymbTab.push_back(s);
-  PUTID(s,0); s.name="asinh"; s.type=BUILTIN_TYPE;  s.otype.func1=asinh; SymbTab.push_back(s);
-  PUTID(s,0); s.name="atanh"; s.type=BUILTIN_TYPE;  s.otype.func1=atanh; SymbTab.push_back(s);
-  PUTID(s,0); s.name="exp";   s.type=BUILTIN_TYPE;  s.otype.func1=exp;   SymbTab.push_back(s);
-  PUTID(s,0); s.name="ln";    s.type=BUILTIN_TYPE;  s.otype.func1=log;   SymbTab.push_back(s);
-  PUTID(s,0); s.name="log";   s.type=BUILTIN_TYPE;  s.otype.func1=log;   SymbTab.push_back(s);
-  PUTID(s,0); s.name="sqrt";  s.type=BUILTIN_TYPE;  s.otype.func1=sqrt;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="fabs";  s.type=BUILTIN_TYPE;  s.otype.func1=fabs;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="fmod";  s.type=BUILTIN2_TYPE; s.otype.func2=fmod;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="int";   s.type=BUILTIN_TYPE;  s.otype.func1=Eint;  SymbTab.push_back(s);
-  PUTID(s,0); s.name="floor"; s.type=BUILTIN_TYPE;  s.otype.func1=Efloor; SymbTab.push_back(s);
-  PUTID(s,0); s.name="ceil"; s.type=BUILTIN_TYPE;  s.otype.func1=Eceil; SymbTab.push_back(s);
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="sin";   s.type=BUILTIN_TYPE;  s.otype.func1=sin;   SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="cos";   s.type=BUILTIN_TYPE;  s.otype.func1=cos;   SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="tan";   s.type=BUILTIN_TYPE;  s.otype.func1=tan;   SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="asin";  s.type=BUILTIN_TYPE;  s.otype.func1=asin;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="acos";  s.type=BUILTIN_TYPE;  s.otype.func1=acos;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="atan";  s.type=BUILTIN_TYPE;  s.otype.func1=atan;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="atan2"; s.type=BUILTIN2_TYPE; s.otype.func2=atan2; SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="cosh";  s.type=BUILTIN_TYPE;  s.otype.func1=cosh;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="sinh";  s.type=BUILTIN_TYPE;  s.otype.func1=sinh;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="tanh";  s.type=BUILTIN_TYPE;  s.otype.func1=tanh;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="acosh"; s.type=BUILTIN_TYPE;  s.otype.func1=acosh; SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="asinh"; s.type=BUILTIN_TYPE;  s.otype.func1=asinh; SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="atanh"; s.type=BUILTIN_TYPE;  s.otype.func1=atanh; SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="exp";   s.type=BUILTIN_TYPE;  s.otype.func1=exp;   SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="ln";    s.type=BUILTIN_TYPE;  s.otype.func1=log;   SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="log";   s.type=BUILTIN_TYPE;  s.otype.func1=log;   SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="sqrt";  s.type=BUILTIN_TYPE;  s.otype.func1=sqrt;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="fabs";  s.type=BUILTIN_TYPE;  s.otype.func1=fabs;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="fmod";  s.type=BUILTIN2_TYPE; s.otype.func2=fmod;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="int";   s.type=BUILTIN_TYPE;  s.otype.func1=Eint;  SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="floor"; s.type=BUILTIN_TYPE;  s.otype.func1=Efloor; SymbTab.push_back(s);}
+  {Calc_Symbol s;
+    PUTID(s,0); s.name="ceil"; s.type=BUILTIN_TYPE;  s.otype.func1=Eceil; SymbTab.push_back(s);}
   //
   // Constants
   //
+  
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="PI";s.type=CONSTANT_TYPE;   s.value=M_PI;        s.fmt="%E";SymbTab.push_back(s);
+  s.name="PI";s.type=CONSTANT_TYPE;   s.value=M_PI;        s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="C";s.type=CONSTANT_TYPE;    s.value=F_C;         s.fmt="%E";SymbTab.push_back(s);
+  s.name="C";s.type=CONSTANT_TYPE;    s.value=F_C;         s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="R2D";s.type=CONSTANT_TYPE;  s.value=F_R2D;       s.fmt="%E";SymbTab.push_back(s);
+  s.name="R2D";s.type=CONSTANT_TYPE;  s.value=F_R2D;       s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="D2R";s.type=CONSTANT_TYPE;  s.value=F_D2R;       s.fmt="%E";SymbTab.push_back(s);
+  s.name="D2R";s.type=CONSTANT_TYPE;  s.value=F_D2R;       s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="A2R";s.type=CONSTANT_TYPE;  s.value=F_A2R;       s.fmt="%E";SymbTab.push_back(s);
+  s.name="A2R";s.type=CONSTANT_TYPE;  s.value=F_A2R;       s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="S2R";s.type=CONSTANT_TYPE;  s.value=F_S2R;       s.fmt="%E";SymbTab.push_back(s);
+  s.name="S2R";s.type=CONSTANT_TYPE;  s.value=F_S2R;       s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="H2R";s.type=CONSTANT_TYPE;  s.value=F_H2R;       s.fmt="%E";SymbTab.push_back(s);
+  s.name="H2R";s.type=CONSTANT_TYPE;  s.value=F_H2R;       s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="R2H";s.type=CONSTANT_TYPE;  s.value=F_R2H;       s.fmt="%E";SymbTab.push_back(s);
+  s.name="R2H";s.type=CONSTANT_TYPE;  s.value=F_R2H;       s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="kb";s.type=CONSTANT_TYPE;   s.value=F_KB;        s.fmt="%E";SymbTab.push_back(s);
+  s.name="kb";s.type=CONSTANT_TYPE;   s.value=F_KB;        s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="PC2M";s.type=CONSTANT_TYPE; s.value=F_PC2M;      s.fmt="%E";SymbTab.push_back(s);
+  s.name="PC2M";s.type=CONSTANT_TYPE; s.value=F_PC2M;      s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="PC2LY";s.type=CONSTANT_TYPE;s.value=F_PC2LY;     s.fmt="%E";SymbTab.push_back(s);
+  s.name="PC2LY";s.type=CONSTANT_TYPE;s.value=F_PC2LY;     s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="AU2M";s.type=CONSTANT_TYPE; s.value=F_AU2M;      s.fmt="%E";SymbTab.push_back(s);
+  s.name="AU2M";s.type=CONSTANT_TYPE; s.value=F_AU2M;      s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
-  s.name="sigma";s.type=SYS_VAR_TYPE; s.value=DefaultSigma;s.fmt="%E";SymbTab.push_back(s);
+  s.name="sigma";s.type=SYS_VAR_TYPE; s.value=DefaultSigma;s.fmt="%E";SymbTab.push_back(s);}
 
+  {Calc_Symbol s;
   PUTID(s,0);
   s.name="fmt",SETBIT(s.type,SYS_VAR_TYPE|FMT_TYPE); s.fmt=DEFAULT_FMT_STR;SymbTab.push_back(s);
-  GlobalDefaultFmt = calcgetSymb("fmt");
+  GlobalDefaultFmt = calcgetSymb("fmt");}
   //
   // The following are system variables which can be set by the user.
   // Hence can have associated error and hence should be allocated

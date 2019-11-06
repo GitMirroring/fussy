@@ -33,6 +33,7 @@
 #include <string>
 #include <list>
 #include <defns.h>
+#include <memory>
 
 #define RESET_STACK(s) ((s).resize(0))
 
@@ -53,10 +54,11 @@ Calc_Symbol    *IsIDinGivenTab(IDType ID, SymbTabType& tab,const char *name);
 Calc_Symbol   *LocalSymbGet(const char *Name);
 Calc_Symbol   *install(const char *Name, int type, double v, double e=0);
 Calc_Symbol   *installConst(Calc_Symbol&d, int NewID=-1);
-Calc_Symbol   *makeTmpSymb(int makeNewID=0,IDType Type=RETVAR_TYPE);
+std::shared_ptr<Calc_Symbol>   makeTmpSymb(int makeNewID=0,IDType Type=RETVAR_TYPE);
 void           calcput(string &);
 void           cleanupSymbTab(SymbTabType&, int OP, TypeType Type);
 void           uninstall(string&);
+void           uninstall(std::shared_ptr<Calc_Symbol>&);
 void           uninstall(Calc_Symbol *);
 void           uninstall(IDType, TmpSymbTabType&);
 void           EmptyLocalSymbTab(int NArgs=-1,int NAutos=-1);

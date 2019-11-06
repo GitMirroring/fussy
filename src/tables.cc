@@ -383,6 +383,21 @@ void uninstall(string& name)
 //
 //   Calc_Symbol *e       The pointer to the symbol to be removed.
 //
+void uninstall(std::shared_ptr<Calc_Symbol>& e)
+{
+  Calc_Symbol *s;
+  SymbTabType::iterator CI;
+  for(CI=SymbTab.begin();CI!=SymbTab.end();CI++)
+    {
+      s=(Calc_Symbol *)&(*CI);
+
+      if (s == e.get()) 
+	{
+	  SymbTab.erase(CI);
+	  break;
+	}
+    }
+}
 void uninstall(Calc_Symbol *e)
 {
   Calc_Symbol *s;
@@ -614,12 +629,12 @@ Calc_Symbol *LocalSymbGet(const char *Name)
 //    int makeNewID        Allocated a new ID if this is non-zero.
 //    IDType  Type         Type of the new symbol.
 //
-Calc_Symbol *makeTmpSymb(int makeNewID,IDType Type)
+std::shared_ptr<Calc_Symbol> makeTmpSymb(int makeNewID,IDType Type)
 {
-  Calc_Symbol c,*p;
+  Calc_Symbol c;
   IDType i;
   TmpSymbTab.push_back(c);
-  p = (Calc_Symbol *)&(TmpSymbTab.back());
+  std::shared_ptr<Calc_Symbol> p((Calc_Symbol *)&(TmpSymbTab.back()));
 
   if (makeNewID) 
     {
